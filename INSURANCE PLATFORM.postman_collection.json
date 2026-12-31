@@ -641,9 +641,9 @@
           }
         },
         "url": {
-          "raw": "{{base_url_ledger}}/accounting/fiduciary-entries?policyId={{policy_id}}&period=2026-12",
+          "raw": "{{base_url_claims}}/accounting/fiduciary-entries?policyId={{policy_id}}&period=2026-12",
           "host": [
-            "{{base_url_ledger}}"
+            "{{base_url_claims}}"
           ],
           "path": [
             "accounting",
@@ -661,15 +661,375 @@
           ]
         }
       },
+      "response": [
+        {
+          "name": "Fiduciary entries 200",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://83d6273e-f778-4b32-8a4b-b021a29f714a.mock.pstmn.io/accounting/fiduciary-entries?policyId=POL-100045&period=2026-12",
+              "protocol": "https",
+              "host": [
+                "83d6273e-f778-4b32-8a4b-b021a29f714a",
+                "mock",
+                "pstmn",
+                "io"
+              ],
+              "path": [
+                "accounting",
+                "fiduciary-entries"
+              ],
+              "query": [
+                {
+                  "key": "policyId",
+                  "value": "POL-100045"
+                },
+                {
+                  "key": "period",
+                  "value": "2026-12"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\"policyId\":\"POL-100045\",\"period\":\"2026-12\",\"fiduciaryDetailsVerified\":true,\"bookkeepingRequirementsMet\":true,\"entries\":[]}"
+        }
+      ]
+    },
+    {
+      "name": "Policy Lapse and Revival",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"lapseDate\": \"2026-09-01\",\r\n  \"revivalRequestDate\": \"2026-12-29\",\r\n  \"arrearsPaid\": true,\r\n  \"healthDeclarationPassed\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_claims}}/policies/{{policy_id}}/revive",
+          "host": [
+            "{{base_url_claims}}"
+          ],
+          "path": [
+            "policies",
+            "{{policy_id}}",
+            "revive"
+          ]
+        }
+      },
       "response": []
     },
     {
-      "name": "New Request",
+      "name": "Non-Forfeiture Value Conditions",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"effectiveDate\": \"2026-12-29\",\r\n  \"premiumsPaidYears\": 4,\r\n  \"cashValue\": 450000,\r\n  \"option\": \"REDUCED_PAID_UP\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_policy}}/policies/{{policy_id}}/non-forfeiture/quote",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "policies",
+            "{{policy_id}}",
+            "non-forfeiture",
+            "quote"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Policy Termination",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"reason\": \"CUSTOMER_REQUEST\",\r\n  \"effectiveDate\": \"2026-12-31\",\r\n  \"settleSurrenderValue\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_policy}}/policies/{{policy_id}}/terminate",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "policies",
+            "{{policy_id}}",
+            "terminate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reconcile General Ledger with Subsidiary Ledger",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url_ledger}}/reconciliation/gl-subledger?asOfDate=2026-12-29",
+          "host": [
+            "{{base_url_ledger}}"
+          ],
+          "path": [
+            "reconciliation",
+            "gl-subledger"
+          ],
+          "query": [
+            {
+              "key": "asOfDate",
+              "value": "2026-12-29"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Net Liability Valuation",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"policyId\": \"{{policy_id}}\",\r\n  \"valuationDate\": \"2026-12-29\",\r\n  \"discountRate\": 0.06,\r\n  \"mortalityTable\": \"CSO-2017\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_ledger}}/valuation/net-liability",
+          "host": [
+            "{{base_url_ledger}}"
+          ],
+          "path": [
+            "valuation",
+            "net-liability"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Extended Term Insurance Conditions",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"effectiveDate\": \"2026-12-29\",\r\n  \"cashValue\": 450000,\r\n  \"faceAmount\": 10000000,\r\n  \"insuredAge\": 37\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_policy}}/policies/{{policy_id}}/extended-term/quote",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "policies",
+            "{{policy_id}}",
+            "extended-term",
+            "quote"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Policy Non-Forfeiture Option",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"selectedOption\": \"EXTENDED_TERM\",\r\n  \"effectiveDate\": \"2026-12-29\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_policy}}/policies/{{policy_id}}/non-forfeiture-option",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "policies",
+            "{{policy_id}}",
+            "non-forfeiture-option"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Check Different Insurance Product Terms",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url_policy}}/products/TERM-LIFE-20/terms",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "products",
+            "TERM-LIFE-20",
+            "terms"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verify Premium Value Matches Product Plan",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"productCode\": \"TERM-LIFE-20\",\r\n  \"planTier\": \"GOLD\",\r\n  \"submittedPremium\": 42500,\r\n  \"billingFrequency\": \"MONTHLY\",\r\n  \"riders\": [\"CRITICAL_ILLNESS\"]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_policy}}/policies/validate-plan-rate",
+          "host": [
+            "{{base_url_policy}}"
+          ],
+          "path": [
+            "policies",
+            "validate-plan-rate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Automatic Messaging for New Products",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"customerSegment\": \"ACTIVE_POLICYHOLDERS\",\r\n  \"productCode\": \"WHOLE-LIFE-2026\",\r\n  \"channels\": [\"EMAIL\", \"SMS\"],\r\n  \"dryRun\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_comms}}/notifications/product-launch",
+          "host": [
+            "{{base_url_comms}}"
+          ],
+          "path": [
+            "notifications",
+            "product-launch"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Workflow Data Validation, Compliance & Warnings",
       "request": {
         "method": "GET",
         "header": [],
         "url": {
           "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Insurance Document Template (MS Word Format)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "",
+            "value": "",
+            "description": "Accept: application/vnd.openxmlformats-officedocument.wordprocessingml.document\n"
+          }
+        ],
+        "url": {
+          "raw": "POST {{base_url_comms}}/documents/render",
+          "host": [
+            "POST {{base_url_comms}}"
+          ],
+          "path": [
+            "documents",
+            "render"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auto-Generate Invoice and Email to Customer",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"policyId\": \"{{policy_id}}\",\r\n  \"billingPeriod\": \"2026-12\",\r\n  \"amountDue\": 42500,\r\n  \"currency\": \"NGN\",\r\n  \"recipientEmail\": \"sandbox-customer@example.com\",\r\n  \"sendEmail\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url_billing}}/invoices/generate-and-send",
+          "host": [
+            "{{base_url_billing}}"
+          ],
+          "path": [
+            "invoices",
+            "generate-and-send"
+          ]
         }
       },
       "response": []
